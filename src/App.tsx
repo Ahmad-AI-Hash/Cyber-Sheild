@@ -256,50 +256,59 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#070B14] text-slate-100 flex flex-col font-sans selection:bg-teal-500 selection:text-slate-950">
-      {/* Top Bar Contract */}
-      <header className="flex items-center justify-between gap-8 px-6 py-4 border-b border-slate-800/80 bg-[#0A1020]/90 backdrop-blur-md sticky top-0 z-50">
-        <div className="flex items-center gap-3 shrink-0">
-          <div className="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/30 flex items-center justify-center text-teal-400">
-            <Shield className="w-5 h-5" />
+      <header className="border-b border-slate-800/80 bg-[#0A1020]/90 backdrop-blur-md sticky top-0 z-50">
+        <div className="flex items-center justify-between gap-6 px-6 py-3.5">
+          <div className="flex items-center gap-3 shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/30 flex items-center justify-center text-teal-400">
+              <Shield className="w-5 h-5" />
+            </div>
+            <div>
+              <span className="text-lg font-bold tracking-tight text-white whitespace-nowrap">CyberShield</span>
+              <span className="text-[10px] text-teal-400 block tracking-widest uppercase font-mono">Security Intelligence</span>
+            </div>
           </div>
-          <div>
-            <span className="text-lg font-bold tracking-tight text-white whitespace-nowrap">CyberShield</span>
-            <span className="text-[10px] text-teal-400 block tracking-widest uppercase font-mono">Security Intelligence</span>
+
+          <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-400">
+            <button onClick={() => setActiveTab('overview')} className={`hover:text-white transition-colors whitespace-nowrap shrink-0 ${activeTab === 'overview' ? 'text-teal-400 font-semibold' : ''}`}>
+              {language === 'en' ? 'Overview' : 'جائزہ'}
+            </button>
+            <button onClick={() => setActiveTab('scanner')} className={`hover:text-white transition-colors whitespace-nowrap shrink-0 ${activeTab === 'scanner' ? 'text-teal-400 font-semibold' : ''}`}>
+              {language === 'en' ? 'Website Scanner' : 'ویب سائٹ اسکینر'}
+            </button>
+            <button onClick={() => setActiveTab('messageAI')} className={`hover:text-white transition-colors whitespace-nowrap shrink-0 ${activeTab === 'messageAI' ? 'text-teal-400 font-semibold' : ''}`}>
+              {language === 'en' ? 'Threat Analyzer' : 'تھریڈ تجزیہ'}
+            </button>
+            <button onClick={() => setActiveTab('hash')} className={`hover:text-white transition-colors whitespace-nowrap shrink-0 ${activeTab === 'hash' ? 'text-teal-400 font-semibold' : ''}`}>
+              {language === 'en' ? 'Hash Analyzer' : 'ہیش تجزیہ کار'}
+            </button>
+            <button onClick={() => setActiveTab('code')} className={`hover:text-white transition-colors whitespace-nowrap shrink-0 ${activeTab === 'code' ? 'text-teal-400 font-semibold' : ''}`}>
+              {language === 'en' ? 'Code Auditor' : 'کوڈ آڈیٹر'}
+            </button>
+            <button onClick={() => setActiveTab('quiz')} className={`hover:text-white transition-colors whitespace-nowrap shrink-0 ${activeTab === 'quiz' ? 'text-teal-400 font-semibold' : ''}`}>
+              {language === 'en' ? 'Phishing Quiz' : 'کوئز'}
+            </button>
+            <button onClick={() => setActiveTab('guidelines')} className={`hover:text-white transition-colors whitespace-nowrap shrink-0 ${activeTab === 'guidelines' ? 'text-teal-400 font-semibold' : ''}`}>
+              {language === 'en' ? 'Safety Guides' : 'حفاظتی رہنما اصول'}
+            </button>
+          </nav>
+
+          <div className="flex items-center gap-3 shrink-0">
+            <button
+              onClick={() => setLanguage(prev => prev === 'en' ? 'ur' : 'en')}
+              className="flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-slate-300 bg-slate-800/80 hover:bg-slate-700 rounded-lg border border-slate-700 transition-colors whitespace-nowrap"
+            >
+              <Languages className="w-3.5 h-3.5 text-teal-400" />
+              <span>{language === 'en' ? 'اردو (Urdu)' : 'English'}</span>
+            </button>
           </div>
         </div>
-
-        <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-400">
-          <button onClick={() => setActiveTab('overview')} className={`hover:text-white transition-colors whitespace-nowrap shrink-0 ${activeTab === 'overview' ? 'text-teal-400 font-semibold' : ''}`}>
-            {language === 'en' ? 'Overview' : 'جائزہ'}
-          </button>
-          <button onClick={() => setActiveTab('scanner')} className={`hover:text-white transition-colors whitespace-nowrap shrink-0 ${activeTab === 'scanner' ? 'text-teal-400 font-semibold' : ''}`}>
-            {language === 'en' ? 'Website Scanner' : 'ویب سائٹ اسکینر'}
-          </button>
-          <button onClick={() => setActiveTab('messageAI')} className={`hover:text-white transition-colors whitespace-nowrap shrink-0 ${activeTab === 'messageAI' ? 'text-teal-400 font-semibold' : ''}`}>
-            {language === 'en' ? 'Threat Analyzer' : 'تھریڈ تجزیہ'}
-          </button>
-          <button onClick={() => setActiveTab('hash')} className={`hover:text-white transition-colors whitespace-nowrap shrink-0 ${activeTab === 'hash' ? 'text-teal-400 font-semibold' : ''}`}>
-            {language === 'en' ? 'Hash Analyzer' : 'ہیش تجزیہ کار'}
-          </button>
-          <button onClick={() => setActiveTab('code')} className={`hover:text-white transition-colors whitespace-nowrap shrink-0 ${activeTab === 'code' ? 'text-teal-400 font-semibold' : ''}`}>
-            {language === 'en' ? 'Code Auditor' : 'کوڈ آڈیٹر'}
-          </button>
-          <button onClick={() => setActiveTab('quiz')} className={`hover:text-white transition-colors whitespace-nowrap shrink-0 ${activeTab === 'quiz' ? 'text-teal-400 font-semibold' : ''}`}>
-            {language === 'en' ? 'Phishing Quiz' : 'کوئز'}
-          </button>
-          <button onClick={() => setActiveTab('guidelines')} className={`hover:text-white transition-colors whitespace-nowrap shrink-0 ${activeTab === 'guidelines' ? 'text-teal-400 font-semibold' : ''}`}>
-            {language === 'en' ? 'Safety Guides' : 'حفاظتی رہنما اصول'}
-          </button>
-        </nav>
-
-        <div className="flex items-center gap-3 shrink-0">
-          <button
-            onClick={() => setLanguage(prev => prev === 'en' ? 'ur' : 'en')}
-            className="flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-slate-300 bg-slate-800/80 hover:bg-slate-700 rounded-lg border border-slate-700 transition-colors whitespace-nowrap"
-          >
-            <Languages className="w-3.5 h-3.5 text-teal-400" />
-            <span>{language === 'en' ? 'اردو (Urdu)' : 'English'}</span>
-          </button>
+        <div className="border-t border-slate-800/60 bg-[#070B14]/70 px-6 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+          <span className="font-mono text-slate-500">CyberShield Security Platform</span>
+          <div className="flex flex-wrap items-center gap-3">
+            <span>Frontend Development: <strong className="text-teal-400 font-medium">Codevera Hub</strong></span>
+            <span className="text-slate-700" aria-hidden="true">|</span>
+            <span>Backend Development: <strong className="text-teal-400 font-medium">Muhammad Ahmad Shahid</strong></span>
+          </div>
         </div>
       </header>
 
@@ -1106,7 +1115,7 @@ export default function App() {
       <footer className="border-t border-slate-800/80 bg-[#0A1020] py-4 px-6 text-center text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-2">
         <div>CyberShield Security Intelligence Platform &copy; 2026</div>
         <div className="flex items-center gap-4">
-          <span className="text-teal-400 font-medium">Frontend Development: Hafsa (Hafsa Dev)</span>
+          <span className="text-teal-400 font-medium">Frontend Development: Codevera Hub</span>
           <span className="text-slate-600">|</span>
           <span className="text-teal-400 font-medium">Backend Development: Muhammad Ahmad Shahid</span>
         </div>
