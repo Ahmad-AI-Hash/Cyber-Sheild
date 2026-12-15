@@ -18,7 +18,7 @@
 
 | Role | Developer | Focus & Responsibilities |
 | :--- | :--- | :--- |
-| **Frontend Development** | **Codevera Hub* | UI/UX architecture, React SPA component design, responsive layouts, and bilingual Urdu/English integration. |
+| **Frontend Development** | Codevera Hub | UI/UX architecture, React SPA component design, responsive layouts, and bilingual Urdu/English integration. |
 | **Backend Development** | **Muhammad Ahmad Shahid** | Express & Serverless API architecture, deterministic cybersecurity heuristic engine, and threat pattern detection. |
 
 ---
