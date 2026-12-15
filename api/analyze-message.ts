@@ -1,4 +1,4 @@
-import { analyzeMessage } from '../lib/securityEngine';
+import { analyzeMessage } from './_lib/securityEngine.js';
 
 interface ReqLike {
   method?: string;

@@ -69,6 +69,7 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ url: target })
       });
+      if (!res.ok) throw new Error('URL analysis request failed');
       const data = await res.json();
       setUrlResult(data);
     } catch (err) {
@@ -105,6 +106,7 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: target })
       });
+      if (!res.ok) throw new Error('Message analysis request failed');
       const data = await res.json();
       setMsgResult(data);
     } catch (err) {
@@ -131,7 +133,6 @@ export default function App() {
     }
     const len = val.length;
     let format = 'Unknown / Invalid Hash';
-    let safety = 'Unverified';
     if (len === 32) format = 'MD5 (Legacy Hash - often used for file checksums)';
     else if (len === 40) format = 'SHA-1 (Deprecated Hash Standard)';
     else if (len === 64) format = 'SHA-256 (Secure Cryptographic Hash)';
@@ -162,6 +163,7 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ code: target })
       });
+      if (!res.ok) throw new Error('Code audit request failed');
       const data = await res.json();
       setCodeResult(data);
     } catch (err) {

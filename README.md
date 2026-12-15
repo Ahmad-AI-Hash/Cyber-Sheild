@@ -54,7 +54,7 @@
 
 - **Frontend**: React 19, TypeScript, Tailwind CSS v4, Lucide Icons, Vite
 - **Backend**: Node.js, Express (local dev) & Vercel Serverless Functions (`/api/*`)
-- **Security Engine**: Deterministic Cybersecurity Heuristic & Pattern Analysis Core (`/lib/securityEngine.ts`)
+- **Security Engine**: Deterministic Cybersecurity Heuristic & Pattern Analysis Core (`/api/_lib/securityEngine.ts`)
 
 ---
 

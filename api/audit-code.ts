@@ -1,4 +1,4 @@
-import { auditCode } from '../lib/securityEngine';
+import { auditCode } from './_lib/securityEngine.js';
 
 interface ReqLike {
   method?: string;

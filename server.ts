@@ -1,7 +1,8 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import path from 'path';
-import { analyzeMessage, analyzeUrl, auditCode } from './lib/securityEngine';
+import { fileURLToPath } from 'url';
+import { analyzeMessage, analyzeUrl, auditCode } from './api/_lib/securityEngine.js';
 
 dotenv.config();
 
@@ -56,7 +57,7 @@ app.post('/api/audit-code', (req, res) => {
 });
 
 async function startServer() {
-  const rootDir = import.meta.dirname ?? process.cwd();
+  const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
@@ -79,8 +80,4 @@ async function startServer() {
   });
 }
 
-if (!process.env.VERCEL) {
-  startServer();
-}
-
-export default app;
+startServer();
